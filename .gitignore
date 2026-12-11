@@ -1,0 +1,6 @@
+node_modules/
+dist/
+google-drive.env
+client_secret/
+.DS_Store
+.vercel/

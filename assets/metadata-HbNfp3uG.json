@@ -1,0 +1,23 @@
+{
+  "name": "EpubCraft",
+  "short_name": "EpubCraft",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "description": "A professional web-based EPUB editor with real-time preview, CSS customization, metadata management, and AI-powered content assistance.",
+  "icons": [
+    {
+      "src": "https://api.iconify.design/lucide/book-open.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "https://api.iconify.design/lucide/book-open.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "requestFramePermissions": []
+}

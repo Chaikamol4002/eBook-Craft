@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="no-referrer" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+        <!-- Primary Meta Tags -->
+        <title>eBook Craft - Professional EPUB Editor</title>
+        <meta name="title" content="eBook Craft - Professional EPUB Editor" />
+        <meta
+            name="description"
+            content="A professional web-based EPUB editor with real-time preview, CSS customization, metadata management, and AI-powered content assistance. Create and edit ebooks directly in your browser."
+        />
+        <meta
+            name="keywords"
+            content="epub editor, ebook creator, online epub editor, ai writing assistant, digital publishing, self-publishing tool, ebook formatting, kindle, kdp"
+        />
+        <meta name="author" content="eBook Craft" />
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#111111" />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="eBook Craft - Professional EPUB Editor"
+        />
+        <meta
+            property="og:description"
+            content="Create, edit, and export professional EPUB books directly in your browser with AI assistance and real-time preview."
+        />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta
+            property="twitter:title"
+            content="eBook Craft - Professional EPUB Editor"
+        />
+        <meta
+            property="twitter:description"
+            content="Create, edit, and export professional EPUB books directly in your browser with AI assistance and real-time preview."
+        />
+
+        <!-- PWA / Manifest -->
+        <link rel="manifest" href="/assets/manifest.webmanifest" />
+        <link rel="icon" href="/assets/book-open.svg" type="image/svg+xml" />
+
+        <!-- Tailwind and global styles are bundled at build time via index.css
+             (imported in index.tsx). The former cdn.tailwindcss.com Play CDN
+             script was removed: it required network access the macOS App
+             Sandbox blocks, which left TestFlight builds unstyled (white). -->
+      <script type="module" crossorigin src="/assets/main.js"></script>
+      <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+      <link rel="modulepreload" crossorigin href="/assets/react-Be2hsI1Y.js">
+      <link rel="modulepreload" crossorigin href="/assets/ModalShell.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-D1sswPsf.js">
+      <link rel="modulepreload" crossorigin href="/assets/bookState.js">
+      <link rel="modulepreload" crossorigin href="/assets/projectDatabase.js">
+      <link rel="modulepreload" crossorigin href="/assets/zip-BvQTxxW0.js">
+      <link rel="modulepreload" crossorigin href="/assets/codemirror-Dp_mHGjs.js">
+      <link rel="stylesheet" crossorigin href="/assets/app.css">
+      <link rel="stylesheet" href="/assets/editor-theme.css">
+    </head>
+    <body
+        class="bg-slate-950 text-slate-200 antialiased overflow-hidden h-screen w-screen"
+    >
+        <div id="root"></div>
+    </body>
+</html>

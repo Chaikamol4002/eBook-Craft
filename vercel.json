@@ -1,0 +1,34 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/drive.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/book-open.svg"
+    },
+    {
+      "source": "/api/drive/(.*)",
+      "destination": "/api/drive?__drive_path=$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/drive/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-DNS-Prefetch-Control", "value": "off" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-DNS-Prefetch-Control", "value": "off" }
+      ]
+    }
+  ]
+}

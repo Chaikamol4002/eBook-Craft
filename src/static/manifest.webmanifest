@@ -1,0 +1,9 @@
+{
+  "name": "eBook Craft",
+  "short_name": "eBook Craft",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [{ "src": "book-open.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
