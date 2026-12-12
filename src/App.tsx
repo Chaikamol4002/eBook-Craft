@@ -135,6 +135,7 @@ function App() {
     [ve, ye] = (0, React.useState)(gr),
     [be, xe] = (0, React.useState)(cr),
     [Se, W] = (0, React.useState)(null),
+    dismissToast = (0, React.useCallback)(() => W(null), []),
     [Ce, we] = (0, React.useState)(`chapters`),
     [Te, Ee] = (0, React.useState)(_r),
     [De, Oe] = (0, React.useState)(() => new Set()),
@@ -982,7 +983,7 @@ em { font-style: normal; text-decoration: underline; }`
     );
   return n === `ocr` ? (
     <>
-      <ToastNotification message={Se} onDismiss={() => W(null)} />
+      <ToastNotification message={Se} onDismiss={dismissToast} />
       {Zr}
       <OcrStudio
         capabilities={o}
@@ -1003,7 +1004,7 @@ em { font-style: normal; text-decoration: underline; }`
     </>
   ) : n === `scan` ? (
     <>
-      <ToastNotification message={Se} onDismiss={() => W(null)} />
+      <ToastNotification message={Se} onDismiss={dismissToast} />
       <ScanStudio
         capabilities={s}
         onBackToBook={() => r(`book`)}
@@ -1026,7 +1027,7 @@ em { font-style: normal; text-decoration: underline; }`
           </div>
         </div>
       )}
-      <ToastNotification message={Se} onDismiss={() => W(null)} />
+      <ToastNotification message={Se} onDismiss={dismissToast} />
       {(0, recoveredJsx.jsx)(na, {
         isOpen: ge.isOpen,
         onClose: () =>

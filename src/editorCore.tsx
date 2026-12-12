@@ -5489,30 +5489,47 @@ var ReaderPreview = ({
       </div>
     );
   },
-  ToastNotification = ({ message: e, onDismiss: t, durationMs: r = 5e3 }) => (
+  ToastNotification = ({ message: e, onDismiss: t, durationMs: r = 3500 }) => {
+    const dismissRef = (0, React.useRef)(t);
+    dismissRef.current = t;
+    const [leaving, setLeaving] = (0, React.useState)(!1);
     (0, React.useEffect)(() => {
-      if (!e) return;
-      let n = window.setTimeout(t, r);
-      return () => clearTimeout(n);
-    }, [e, r, t]),
-    e ? (
+      if (!e) {
+        setLeaving(!1);
+        return;
+      }
+      setLeaving(!1);
+      const fadeDelay = Math.max(0, r - 220);
+      const fadeTimer = window.setTimeout(() => setLeaving(!0), fadeDelay);
+      const closeTimer = window.setTimeout(() => dismissRef.current?.(), r);
+      return () => {
+        clearTimeout(fadeTimer);
+        clearTimeout(closeTimer);
+      };
+    }, [e, r]);
+    return e ? (
       <>
         <style>{`
         @keyframes toast-slide-in {
           from { transform: translateX(120%); opacity: 0; }
           to   { transform: translateX(0);    opacity: 1; }
         }
-        .toast-slide-in { animation: toast-slide-in 0.25s ease-out; }
+        @keyframes toast-fade-out {
+          from { transform: translateX(0);   opacity: 1; }
+          to   { transform: translateX(24%); opacity: 0; }
+        }
+        .toast-slide-in { animation: toast-slide-in 0.25s ease-out forwards; }
+        .toast-fade-out { animation: toast-fade-out 0.22s ease-in forwards; pointer-events: none; }
       `}</style>
         <div
           role="status"
           aria-live="polite"
-          className="toast-slide-in fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 z-50 md:max-w-sm flex items-start gap-3 bg-slate-800 border border-slate-700 rounded-lg shadow-2xl px-4 py-3 text-sm text-slate-200"
+          className={`${leaving ? `toast-fade-out` : `toast-slide-in`} fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 z-50 md:max-w-sm flex items-start gap-3 bg-slate-800 border border-slate-700 rounded-lg shadow-2xl px-4 py-3 text-sm text-slate-200`}
         >
           <CircleCheckBigIcon size={18} className="text-green-400 shrink-0 mt-0.5" />
           <div className="flex-1 leading-snug">{e}</div>
           <button
-            onClick={t}
+            onClick={() => dismissRef.current?.()}
             aria-label="Dismiss notification"
             className="text-slate-500 hover:text-slate-200 shrink-0"
           >
@@ -5520,8 +5537,8 @@ var ReaderPreview = ({
           </button>
         </div>
       </>
-    ) : null
-  ),
+    ) : null;
+  },
   na = ({
     isOpen: e,
     onClose: t,
@@ -11148,20 +11165,11 @@ function Rc(
       u(await projectLibrary.list());
     }, []),
     L = (0, React.useCallback)(
-      async (e) => {
-        const nextProject = (await projectLibrary.list()).find((project) => project.id !== e);
-        const record = nextProject && await projectLibrary.load(nextProject.id);
-        if (record) {
-          C.current.delete(record.id);
-          j(record);
-          await projectLibrary.touchOpened(record.id);
-          await projectLibrary.setLastProjectId(record.id);
-        } else {
-          releaseCurrentProject();
-        }
+      async () => {
+        releaseCurrentProject();
         u(await projectLibrary.list());
       },
-      [j, releaseCurrentProject],
+      [releaseCurrentProject],
     ),
     R = (0, React.useCallback)(
       async (e) => {
