@@ -2265,63 +2265,6 @@ var LicenseBadge = ({ status: e, onClick: t, compact: n = !1, className: r = `` 
                       </div>
                     </div>
                   )}
-                  <div className="my-1 border-t border-slate-800" />
-                  {R && <LicenseBadge status={L ?? null} onClick={R} className="w-full px-4" />}
-                  {j && (
-                    <button
-                      type="button"
-                      onClick={M}
-                      title="Rate eBook Craft on the App Store"
-                      className="w-full flex items-center gap-2 px-4 py-2 text-left text-slate-400 hover:bg-slate-800 hover:text-amber-400 cursor-pointer"
-                    >
-                      <StarIcon size={14} className="text-amber-400" />
-                      Rate eBook Craft
-                    </button>
-                  )}
-                  {!A && (
-                    <button
-                      type="button"
-                      disabled
-                      title={offlineLinkTitle}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-left text-slate-400 hover:bg-slate-800 hover:text-pink-400 cursor-pointer"
-                    >
-                      <HeartIcon size={14} className="text-pink-400" />
-                      Donate
-                    </button>
-                  )}
-                  {I && (
-                    <button
-                      type="button"
-                      onClick={pickPdfForTextExport}
-                      title="Convert a text-based PDF to TXT on this device"
-                      className="w-full flex items-center gap-2 px-4 py-2 text-left text-slate-400 hover:bg-slate-800 hover:text-emerald-400 cursor-pointer"
-                    >
-                      <FileTextIcon size={14} className="text-emerald-400" />
-                      Convert PDF to TXT
-                    </button>
-                  )}
-                  {P && (
-                    <button
-                      type="button"
-                      disabled
-                      title={offlineLinkTitle}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-left text-slate-400 hover:bg-slate-800 hover:text-sky-400 cursor-pointer"
-                    >
-                      <TabletIcon size={14} className="text-sky-400" />
-                      {`Available on iOS & Mac`}
-                    </button>
-                  )}
-                  {F && (
-                    <button
-                      type="button"
-                      disabled
-                      title={offlineLinkTitle}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-left text-slate-400 hover:bg-slate-800 hover:text-sky-400 cursor-pointer"
-                    >
-                      <DownloadIcon size={14} className="text-sky-400" />
-                      Available on Windows
-                    </button>
-                  )}
                 </div>
               </>
             )}
@@ -4973,6 +4916,9 @@ var ReaderPreview = ({
             max="150"
             step="10"
             value={c.zoom === `fit` ? Math.max(50, Math.round(ne * 100)) : c.zoom}
+            style={{
+              '--slider-ratio': Math.max(0, Math.min(1, ((c.zoom === `fit` ? Math.max(50, Math.round(ne * 100)) : c.zoom) - 50) / 100)),
+            }}
             onChange={(e) =>
               l({
                 ...c,
@@ -5006,6 +4952,9 @@ var ReaderPreview = ({
             max="200"
             step="5"
             value={c.fontScale}
+            style={{
+              '--slider-ratio': Math.max(0, Math.min(1, (c.fontScale - 75) / 125)),
+            }}
             onChange={(e) =>
               l({
                 ...c,
@@ -5024,6 +4973,9 @@ var ReaderPreview = ({
             max="2"
             step="0.1"
             value={c.lineHeight}
+            style={{
+              '--slider-ratio': Math.max(0, Math.min(1, (c.lineHeight - 1) / 1)),
+            }}
             onChange={(e) =>
               l({
                 ...c,
@@ -5042,6 +4994,9 @@ var ReaderPreview = ({
             max="80"
             step="4"
             value={c.margin}
+            style={{
+              '--slider-ratio': Math.max(0, Math.min(1, c.margin / 80)),
+            }}
             onChange={(e) =>
               l({
                 ...c,
@@ -7902,6 +7857,7 @@ var Ia = () => ({
                   min="0"
                   max="100"
                   value={D}
+                  style={{ '--slider-ratio': Math.max(0, Math.min(1, D / 100)) }}
                   onChange={(e) => O(parseInt(e.target.value))}
                   className="w-full accent-red-500"
                 />
@@ -11099,6 +11055,17 @@ function Rc(
           let projects = await projectLibrary.list();
           if (e) return;
           u(projects);
+          let resumeId = null;
+          try {
+            resumeId = sessionStorage.getItem('ebookCraftActiveProjectId');
+          } catch {}
+          if (resumeId && projects.some((item) => item.id === resumeId)) {
+            const record = await projectLibrary.load(resumeId);
+            if (!e && record) {
+              j(record);
+              void projectLibrary.touchOpened(record.id).catch(() => {});
+            }
+          }
           projectLibrary.backfillPendingThumbnails().catch(() => { });
         } catch (e) {
           console.error(`Failed to initialize projects`, e);
@@ -11226,7 +11193,8 @@ function Rc(
     const unregisterGuard = setDrivePullGuard(canPull);
     const refreshFromDrive = async (event) => {
       const current = p.current;
-      if (current && event.detail.includes(current.id)) {
+      const matchesCurrent = current && (!Array.isArray(event?.detail) || event.detail.includes(current.id));
+      if (matchesCurrent) {
         const { project, meta, entry } = await G.getDriveSyncSnapshot(current.id);
         if (p.current === current && canPull(current.id)) {
           if (!project || entry?.outsideFolder || meta?.trashedAt != null || meta?.archivedAt != null) {
@@ -11249,8 +11217,14 @@ function Rc(
       void refreshFromDrive(event).catch((error) => console.error('Could not refresh synced project', error));
     };
     window.addEventListener('ebook-drive-library-updated', onLibraryUpdate);
+    let channel = null;
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel('ebook-craft-library');
+      channel.onmessage = () => onLibraryUpdate(null);
+    }
     return () => {
       window.removeEventListener('ebook-drive-library-updated', onLibraryUpdate);
+      channel?.close();
       unregisterGuard();
     };
   }, [I, O, j, n, releaseCurrentProject]);
@@ -21353,6 +21327,7 @@ var km = (e) => Math.min(1e4, Math.max(1e3, e)),
         max={r}
         step={i}
         value={t}
+        style={{ '--slider-ratio': r > n ? Math.max(0, Math.min(1, (t - n) / (r - n))) : 0 }}
         onChange={(e) => a(Number(e.target.value))}
         className="mt-1 w-full cursor-pointer accent-indigo-500"
       />

@@ -82,6 +82,7 @@ import { BookHealth } from './BookHealth.js';
 import { WritingSession } from './WritingSession.js';
 import { EditorStatusBar } from './EditorStatusBar.js';
 import { MergeBooksModal } from './MergeBooksModal.js';
+import { dismissBootLoader } from './bootLoader.js';
 function App() {
   let [e, t] = (0, React.useState)(createBookState),
     [n, r] = (0, React.useState)(`book`),
@@ -108,7 +109,13 @@ function App() {
     [F, I] = (0, React.useState)(!1),
     [L, R] = (0, React.useState)(!1),
     [z, ee] = (0, React.useState)(!1),
-    [B, te] = (0, React.useState)(true),
+    [B, te] = (0, React.useState)(() => {
+      try {
+        return !sessionStorage.getItem('ebookCraftActiveProjectId');
+      } catch {
+        return true;
+      }
+    }),
     [ne, V] = (0, React.useState)(!1),
     H = (0, React.useRef)(null),
     [re, ie] = (0, React.useState)([]),
@@ -472,6 +479,29 @@ function App() {
       });
     }, [e.chapters]));
   const libraryOpen = B || !on;
+  (0, React.useEffect)(() => {
+    if (!un) return;
+    let cancelled = false;
+    (async () => {
+      if (libraryOpen) {
+        await import('./ProjectLibraryModal.js').catch(() => {});
+      }
+      if (!cancelled) dismissBootLoader();
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [un, libraryOpen]);
+  (0, React.useEffect)(() => {
+    if (!un) return;
+    try {
+      if (on && !B) {
+        sessionStorage.setItem('ebookCraftActiveProjectId', on);
+      } else {
+        sessionStorage.removeItem('ebookCraftActiveProjectId');
+      }
+    } catch {}
+  }, [un, on, B]);
   (0, React.useEffect)(() => {
     e.onboarding.dismissed
       ? V(!1)
