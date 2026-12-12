@@ -6,11 +6,28 @@
 }
 
 @font-face {
+  font-family: 'Google Sans Code';
+  src: url('/fonts/GoogleSansCode/GoogleSansCode-Variable.ttf') format('truetype');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Google Sans Code';
+  src: url('/fonts/GoogleSansCode/GoogleSansCode-Italic-Variable.ttf') format('truetype');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'IBM Plex Sans Thai';
   src: url('/fonts/IBMPlexSansThai/IBMPlexSansThai-Regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
   unicode-range: U+0E00-0E7F;
+  size-adjust: 115%;
 }
 
 @font-face {
@@ -19,6 +36,7 @@
   font-weight: 500;
   font-display: swap;
   unicode-range: U+0E00-0E7F;
+  size-adjust: 115%;
 }
 
 @font-face {
@@ -27,6 +45,7 @@
   font-weight: 600;
   font-display: swap;
   unicode-range: U+0E00-0E7F;
+  size-adjust: 115%;
 }
 
 @font-face {
@@ -35,13 +54,21 @@
   font-weight: 700;
   font-display: swap;
   unicode-range: U+0E00-0E7F;
+  size-adjust: 115%;
 }
 
 body {
   --editor-ui-font: 'IBM Plex Sans Thai', Inter, system-ui, sans-serif;
+  --default-font-family: var(--editor-ui-font);
+  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, system-ui, monospace;
+  --default-mono-font-family: var(--font-mono);
   --editor-canvas: #111111;
   background: var(--editor-canvas);
   font-family: var(--editor-ui-font);
+}
+
+.editor-workspace .truncate {
+  line-height: 1.5;
 }
 
 .drive-disconnect-dialog {
@@ -482,7 +509,7 @@ body {
 }
 
 .editor-workspace .cm-scroller {
-  font-family: var(--editor-ui-font);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 

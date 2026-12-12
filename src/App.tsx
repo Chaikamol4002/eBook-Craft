@@ -148,7 +148,7 @@ function App() {
     [Ue, We] = (0, React.useState)(100),
     [Ke, qe] = (0, React.useState)(14),
     [Je, Ye] = (0, React.useState)(!1),
-    [Xe, Ze] = (0, React.useState)(() => window.innerWidth < 768),
+    [Xe, Ze] = (0, React.useState)(!0),
     Qe = (0, React.useRef)(ze);
   (0, React.useEffect)(() => {
     Qe.current = ze;
