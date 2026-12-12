@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Recovered from the deployed EpubCraft 4.3.5 module.
+import { APP_INFO } from './appInfo.js';
 var DEFAULT_BOOK_CSS = `/* Noto Sans Thai Template */
 body {
   font-family: 'Noto Sans Thai', sans-serif;
@@ -459,11 +460,6 @@ var D = (e) => {
   ne = (e) => e.creators.find((e) => e.name.trim())?.name.trim() ?? ``,
   re = (e) =>
     e.identifiers.find((t) => t.id === e.primaryIdentifierId) ?? e.identifiers[0] ?? createIdentifier(),
-  APP_INFO = {
-    NAME: `eBook Craft`,
-    VERSION: `4.3.5`,
-    GENERATOR: `eBook Craft`,
-  },
   FEATURE_COMPARISON = [
     {
       feature: `EPUB 2.0.2 & EPUB 3.0 export`,

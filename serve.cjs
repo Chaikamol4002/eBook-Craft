@@ -3,6 +3,7 @@ const { stat } = require('node:fs/promises');
 const { createServer } = require('node:http');
 const { extname, resolve, sep } = require('node:path');
 const { createDriveHandler } = require('./drive-server.cjs');
+const appInfo = require('./app-info.json');
 
 try { process.loadEnvFile(resolve(__dirname, 'google-drive.env')); }
 catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -86,5 +87,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`eBook Craft at http://${host}:${server.address().port}/`);
+  console.log(`${appInfo.name} v${appInfo.version} at http://${host}:${server.address().port}/`);
 });
