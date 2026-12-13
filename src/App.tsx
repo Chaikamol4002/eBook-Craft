@@ -158,7 +158,7 @@ function App() {
     tt = (0, React.useCallback)((e, t) => {
       (Pe(e), Me(t));
     }, []),
-    nt = (0, React.useCallback)((e, t, n, r = `warning`, confirmText) => {
+    nt = (0, React.useCallback)((e, t, n, r = `warning`, confirmText, secondaryText, onSecondary) => {
       _e({
         isOpen: !0,
         title: e,
@@ -170,9 +170,19 @@ function App() {
               isOpen: !1,
             })));
         },
+        onSecondary: onSecondary
+          ? () => {
+              (onSecondary(),
+                _e((e) => ({
+                  ...e,
+                  isOpen: !1,
+                })));
+            }
+          : void 0,
         isAlert: !1,
         type: r,
         confirmText,
+        secondaryText,
       });
     }, []),
     rt = (0, React.useCallback)((e, t, n = `info`) => {
@@ -422,6 +432,7 @@ function App() {
       cancelPendingAutosave: hn,
       openStateAsNewProject: q,
       handleSwitchProject: gn,
+      handleCloseProject,
       handleDeleteProject: _n,
       handleClearAllBooks: vn,
       handleArchiveProject: yn,
@@ -496,13 +507,29 @@ function App() {
   (0, React.useEffect)(() => {
     if (!un) return;
     try {
-      if (on && !B) {
+      if (on) {
         sessionStorage.setItem('ebookCraftActiveProjectId', on);
       } else {
         sessionStorage.removeItem('ebookCraftActiveProjectId');
       }
     } catch {}
-  }, [un, on, B]);
+  }, [un, on]);
+  const requestLeaveProject = (0, React.useCallback)(() => {
+    if (!on) {
+      te(!0);
+      return;
+    }
+    const activeBook = rn.find((item) => item.id === on);
+    nt(
+      `Close Project?`,
+      `Do you want to save and close “${activeBook?.name || e.metadata.title || `this project`}” and return to Project Library?`,
+      () => {
+        void handleCloseProject(true).then(() => te(!0));
+      },
+      `info`,
+      `Save and Close`,
+    );
+  }, [on, rn, e.metadata.title, nt, handleCloseProject]);
   (0, React.useEffect)(() => {
     e.onboarding.dismissed
       ? V(!1)
@@ -1036,11 +1063,13 @@ em { font-style: normal; text-decoration: underline; }`
             isOpen: !1,
           })),
         onConfirm: ge.onConfirm,
+        onSecondary: ge.onSecondary,
         title: ge.title,
         message: ge.message,
         type: ge.type,
         isAlert: ge.isAlert,
         confirmText: ge.confirmText,
+        secondaryText: ge.secondaryText,
       })}
       <CommandPalette
         isOpen={F}
@@ -1133,6 +1162,7 @@ em { font-style: normal; text-decoration: underline; }`
           onOpenImages={() => O(!0)}
           onImportClick={Dr}
           onOpenLibrary={() => te(!0)}
+          onLeaveProject={requestLeaveProject}
           onMergeClick={yr}
           onNewBook={Dn}
           onPrependChapter={kn}

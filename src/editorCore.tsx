@@ -1515,6 +1515,7 @@ var LicenseBadge = ({ status: e, onClick: t, compact: n = !1, className: r = `` 
     onNewBook: b,
     onOpenGettingStarted: x,
     onOpenLibrary: S,
+    onLeaveProject,
     showOcrStudio: C,
     onOpenOcrStudio: w,
     showScanStudio: T,
@@ -1752,9 +1753,9 @@ var LicenseBadge = ({ status: e, onClick: t, compact: n = !1, className: r = `` 
             <div className="hidden md:flex flex-col items-center gap-1 py-3 flex-1">
               <button
                 type="button"
-                onClick={S}
-                aria-label="Open Project Library"
-                title="Open Project Library"
+                onClick={onLeaveProject ?? S}
+                aria-label="Close project and open Project Library"
+                title="Close project and open Project Library"
                 className={`rounded-sm p-2 hover:bg-slate-800 hover:text-white ${Ce ? `text-red-500` : `text-blue-500`}`}
               >
                 <BookOpenIcon size={18} aria-hidden="true" />
@@ -1800,9 +1801,9 @@ var LicenseBadge = ({ status: e, onClick: t, compact: n = !1, className: r = `` 
               <h1 className={`editor-wordmark font-bold ${Ce ? `text-red-500` : `text-blue-400`}`}>
                 <button
                   type="button"
-                  onClick={S}
-                  aria-label="eBook Craft · Open Project Library"
-                  title="Open Project Library"
+                  onClick={onLeaveProject ?? S}
+                  aria-label="eBook Craft · Close project and open Project Library"
+                  title="Close project and open Project Library"
                   className="flex max-w-full items-center gap-2 rounded-sm whitespace-nowrap hover:text-white"
                 >
                   <BookOpenIcon size={17} aria-hidden="true" className="shrink-0" />
@@ -5543,16 +5544,18 @@ var ReaderPreview = ({
     isOpen: e,
     onClose: t,
     onConfirm: r,
+    onSecondary: onSecondary,
     title: i,
     message: a,
     type: o = `warning`,
     isAlert: s = !1,
     confirmText: c = `OK`,
+    secondaryText: secondaryText,
     cancelText: l = `Cancel`,
   }) =>
     e ? (
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-100 p-4">
-        <div className="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-full max-w-sm p-6 transform transition-all animate-in fade-in zoom-in-95 duration-200">
+        <div className={`bg-slate-900 border border-slate-700 rounded-xl shadow-2xl w-full ${secondaryText ? `max-w-md` : `max-w-sm`} p-6 transform transition-all animate-in fade-in zoom-in-95 duration-200`}>
           <div className="flex flex-col items-center text-center">
             <div className="mb-4">
               {(() => {
@@ -5570,20 +5573,30 @@ var ReaderPreview = ({
             </div>
             <h2 className="text-xl font-semibold text-white mb-2">{i}</h2>
             <p className="text-slate-400 text-sm mb-6">{a}</p>
-            <div className="flex gap-3 w-full">
+            <div className={`flex ${secondaryText ? `flex-wrap justify-center gap-2` : `gap-3`} w-full`}>
               {!s && (
                 <button
                   onClick={t}
-                  className="flex-1 px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-lg text-sm font-medium transition-colors"
+                  className={`${secondaryText ? `px-3.5` : `flex-1 px-4`} py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-lg text-sm font-medium transition-colors`}
                 >
                   {l}
+                </button>
+              )}
+              {!s && secondaryText && onSecondary && (
+                <button
+                  onClick={() => {
+                    onSecondary();
+                  }}
+                  className="px-3.5 py-2 border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-medium transition-colors"
+                >
+                  {secondaryText}
                 </button>
               )}
               <button
                 onClick={() => {
                   r();
                 }}
-                className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors ${o === `error` ? `bg-red-600 hover:bg-red-500` : `bg-blue-600 hover:bg-blue-500`}`}
+                className={`${secondaryText ? `px-4` : `flex-1 px-4`} py-2 rounded-lg text-sm font-medium text-white transition-colors ${o === `error` ? `bg-red-600 hover:bg-red-500` : `bg-blue-600 hover:bg-blue-500`}`}
               >
                 {c}
               </button>
@@ -11251,6 +11264,15 @@ function Rc(
     cancelPendingAutosave: O,
     openStateAsNewProject: N,
     handleSwitchProject: P,
+    handleCloseProject: (0, React.useCallback)(async (saveBeforeClose = true) => {
+      O();
+      if (saveBeforeClose) {
+        await M();
+        if (driveSync.snapshot().connected) void syncDriveNow();
+      }
+      releaseCurrentProject();
+      await I();
+    }, [O, M, releaseCurrentProject, I]),
     handleDeleteProject: R,
     handleClearAllBooks: (0, React.useCallback)(async () => {
       (O(), await M());

@@ -8,7 +8,7 @@ import {
   K as PinIcon,
   M as SearchIcon,
   Nt as FilePlusIcon,
-  a as UploadIcon,
+  Vt as DownloadIcon,
   d as TrashIcon,
   gn as ArchiveArrowUpIcon,
   hn as ArchiveIcon,
@@ -185,7 +185,7 @@ var _ = e(p(), 1),
               disabled={busy}
               className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 disabled:opacity-50"
             >
-              <UploadIcon size={15} />
+              <DownloadIcon size={15} />
               Import
             </button>
             <button
